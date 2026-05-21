@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<!-- saved from url=(0047)https://hp.mysearches.co/features/WeatherWidget -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="width=device-width">
+	<link href="./css" rel="stylesheet">
+	<script src="./WeatherHelper_v1.js.download"></script>
+
+
+</head>
+<body>
+	<style>
+		.weather-widget {
+			display: block;
+			position: relative;
+		}
+
+			.weather-widget .toggle {
+				display: block;
+				background-color: #fff;
+				background-color: rgba(255,255,255,1);
+				padding: 5px 10px;
+				text-decoration: none;
+				border: 1px solid rgba(0,0,0,0.1);
+				border-radius: 20px;
+				transition: all 200ms linear;
+				outline: none;
+				cursor: pointer;
+			}
+
+				.weather-widget .toggle:hover {
+					box-shadow: 1px 1px 3px 1px rgba(0,0,0,0.15);
+				}
+
+				.weather-widget .toggle img {
+					display: inline-block;
+					vertical-align: middle;
+					height: 24px;
+					width: 24px;
+					object-fit: contain;
+					object-position: center;
+				}
+
+				.weather-widget .toggle span {
+					display: inline-block;
+					vertical-align: middle;
+					font: 500 12px/24px 'Open Sans', sans-serif;
+					color: #555;
+				}
+
+			.weather-widget .modal {
+				position: absolute;
+				top: calc(100% + 5px);
+				left: 0;
+				background-color: #fff;
+				box-shadow: 0 4px 8px 0 rgba(60, 64, 67, 0.1), 0 1px 3px 0 rgba(60, 64, 67, 0.2);
+				border-radius: 8px;
+				z-index: 1000;
+				width: 350px;
+				padding: 20px 20px 0 20px;
+			}
+
+			.weather-widget.right .modal {
+				/*left: unset;*/
+				right: 0;
+			}
+
+		.navbar-left .weather-widget .modal {
+			left: 0;
+			right: unset;
+		}
+
+		.weather-widget .modal.open {
+			display: block;
+		}
+
+		.weather-widget .modal div {
+			width: 100%;
+			border-collapse: collapse;
+			margin: 10px 0;
+			padding: 5px 0 10px 0;
+			border-bottom: 1px solid rgba(0,0,0,0.1);
+		}
+
+			.weather-widget .modal div:last-of-type {
+				border-bottom: 0;
+				margin-bottom: 0;
+			}
+
+		.weather-widget .title {
+			font: 400 13px Arial,sans-serif;
+			color: #777;
+		}
+
+		.weather-widget table {
+			width: 100%;
+		}
+
+		#weather-today td:nth-of-type(1) {
+			width: 50%;
+		}
+
+			#weather-today td:nth-of-type(1) img {
+				height: 50px;
+				width: 50px;
+				object-fit: contain;
+				vertical-align: middle;
+				position: relative;
+				top: -4px;
+			}
+
+			#weather-today td:nth-of-type(1) span {
+				font: 600 38px/40px Arial, sans-serif;
+				color: #222;
+				vertical-align: middle;
+			}
+
+		#weather-today td:nth-of-type(2), #weather-today td:nth-of-type(3) {
+			width: 1%;
+			padding: 5px 10px;
+			box-sizing: border-box;
+		}
+
+		#weather-today td:nth-of-type(2) {
+			text-align: right;
+			border-right: 1px solid rgba(0,0,0,0.2);
+		}
+
+			#weather-today td:nth-of-type(2) span:first-of-type, #weather-today td:nth-of-type(3) span:first-of-type {
+				display: block;
+				font: 10px Arial, sans-serif;
+				color: #878787;
+			}
+
+			#weather-today td:nth-of-type(2) span:last-of-type, #weather-today td:nth-of-type(3) span:last-of-type {
+				font: 15px Arial, sans-serif;
+				color: #222;
+			}
+
+		#weather-metrics td {
+			width: 33%;
+		}
+
+			#weather-metrics td:nth-child(2) {
+				text-align: center;
+			}
+
+			#weather-metrics td:nth-child(3) {
+				text-align: right;
+			}
+
+			#weather-metrics td span:first-of-type {
+				font: 13px sans-serif;
+				color: #808080;
+				display: block;
+				margin-bottom: 5px;
+			}
+
+			#weather-metrics td span:last-of-type {
+				color: #222;
+				font: 600 18px Arial, sans-serif;
+			}
+
+		#weather-hourly {
+			margin-bottom: 0;
+			border-bottom: none !important;
+		}
+
+			#weather-hourly td {
+				text-align: center;
+			}
+
+				#weather-hourly td span:first-of-type {
+					font: 12px Arial, sans-serif;
+					color: #a2a2a2;
+				}
+
+				#weather-hourly td img {
+					height: 34px;
+					width: 34px;
+					margin: 3px auto;
+					object-fit: contain;
+					display: block;
+				}
+
+				#weather-hourly td span:last-of-type {
+					font: 14px Arial, sans-serif;
+					color: #444;
+				}
+
+		#weather-daily {
+			border-top: 1px solid rgba(0,0,0,0.1);
+			margin: 0 -20px !important;
+			padding: 0 20px !important;
+			background-color: #F7F8F9;
+			border-radius: 0 0 8px 8px;
+		}
+
+			#weather-daily td {
+				padding: 10px 5px;
+			}
+
+				#weather-daily td:nth-child(1) {
+					font: 12px/34px Arial, sans-serif;
+					color: #949494;
+					width: 135px;
+				}
+
+				#weather-daily td:nth-child(2) img {
+					width: 34px;
+					height: 34px;
+					object-fit: contain;
+				}
+
+				#weather-daily td:nth-child(3) {
+					font: 15px/34px Arial, sans-serif;
+					color: #4e4e4e;
+					text-align: center;
+				}
+
+				#weather-daily td:nth-child(4) {
+					font: 15px/34px Arial, sans-serif;
+					color: #808080;
+					text-align: center;
+				}
+	</style>
+
+	<div class="weather-widget right noclick">
+		<button style="display:none;" class="toggle" onclick="this.nextElementSibling.classList.toggle(&#39;open&#39;)">
+			<img alt="" style="display: inline-block;" src="./01d@2x.png">
+			<span><b>83°F</b> / New York</span>
+		</button>
+		<div class="modal">
+			<span class="title">Weather For <b>New York</b></span>
+			<div id="weather-today">
+				<table>
+					<tbody><tr>
+						<td>
+							<span><img alt="" src="./01d@2x.png">83°F</span>
+						</td>
+						<td>
+							<span>High</span>
+							<span>90°F</span>
+						</td>
+						<td>
+							<span>Low</span>
+							<span>80°F</span>
+						</td>
+					</tr>
+				</tbody></table>
+			</div>
+			<div id="weather-metrics">
+				<table>
+					<tbody><tr>
+						<td>
+							<span>Wind</span>
+							<span>21mph</span>
+						</td>
+						<td>
+							<span>Humidity</span>
+							<span>51%</span>
+						</td>
+						<td>
+							<span>Cloud Cover</span>
+							<span>0%</span>
+						</td>
+					</tr>
+				</tbody></table>
+			</div>
+			<div id="weather-hourly">
+				<table>
+					<tbody><tr><td>
+					<span>11 PM</span>
+					<img src="./01n@2x.png" alt="">
+					<span>78°F</span>
+				</td><td>
+					<span>2 AM</span>
+					<img src="./02n@2x.png" alt="">
+					<span>73°F</span>
+				</td><td>
+					<span>5 AM</span>
+					<img src="./03n@2x.png" alt="">
+					<span>68°F</span>
+				</td><td>
+					<span>8 AM</span>
+					<img src="./02d@2x.png" alt="">
+					<span>76°F</span>
+				</td><td>
+					<span>11 AM</span>
+					<img src="./01d@2x.png" alt="">
+					<span>87°F</span>
+				</td></tr>
+				</tbody></table>
+			</div>
+			<div id="weather-daily">
+				<table><tbody><tr>
+					<td>Tuesday</td>
+					<td><img src="./10d@2x.png" alt=""></td>
+					<td>95°F</td>
+					<td>68°F</td>
+				</tr></tbody><tbody><tr>
+					<td>Wednesday</td>
+					<td><img src="./10d@2x.png" alt=""></td>
+					<td>93°F</td>
+					<td>67°F</td>
+				</tr></tbody><tbody><tr>
+					<td>Thursday</td>
+					<td><img src="./10d@2x.png" alt=""></td>
+					<td>70°F</td>
+					<td>57°F</td>
+				</tr></tbody><tbody><tr>
+					<td>Friday</td>
+					<td><img src="./10d@2x.png" alt=""></td>
+					<td>62°F</td>
+					<td>54°F</td>
+				</tr></tbody><tbody><tr>
+					<td>Saturday</td>
+					<td><img src="./10d@2x.png" alt=""></td>
+					<td>57°F</td>
+					<td>51°F</td>
+				</tr></tbody></table>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		const updateWeather = async () => {
+			const weather = await GetWeather(true, true, true);
+
+			document.querySelector('.weather-widget .toggle img').src = `https://openweathermap.org/img/wn/${weather.Current.Icon}@2x.png`;
+			document.querySelector('.weather-widget .toggle img').style.display = 'inline-block';
+			document.querySelector('.weather-widget .toggle span').innerHTML = `<b>${Math.round(weather.Current.Temperature.Temp)}&deg;F</b> / ${weather.Current.Location.City}`;
+
+			document.querySelector('.weather-widget .modal .title').innerHTML = `Weather For <b>${weather.Current.Location.City}</b>`;
+
+			setCurrent(weather.Current);
+
+			document.querySelector('#weather-hourly tr').innerHTML = '';
+			for (let i = 1; i < 6; i++)
+				document.querySelector('#weather-hourly tr').innerHTML += buildHour(weather.Hourly[i]);
+
+			document.querySelector('#weather-daily table').innerHTML = '';
+			for (let i = 1; i < 6; i++)
+				document.querySelector('#weather-daily table').innerHTML += buildDaily(weather.Daily[i]);
+		}
+		document.addEventListener('weatherUpdate', () => updateWeather());
+		updateWeather();
+
+		function setCurrent(data) {
+			const today = document.querySelectorAll('#weather-today table td span:last-of-type');
+			today[0].innerHTML = `<img alt="" src="https://openweathermap.org/img/wn/${data.Icon}@2x.png" />` + Math.round(data.Temperature.Temp) + '&deg;F';
+			today[1].innerHTML = Math.round(data.Temperature.Max) + '&deg;F';
+			today[2].innerHTML = Math.round(data.Temperature.Min) + '&deg;F';
+
+			const metrics = document.querySelectorAll('#weather-metrics table td span:last-of-type');
+			metrics[0].innerHTML = Math.round(data.Wind.Speed) + 'mph';
+			metrics[1].innerHTML = Math.round(data.Humidity) + '%';
+			metrics[2].innerHTML = Math.round(data.CloudCover) + '%';
+		}
+
+		function buildHour(data) {
+			return `<td>
+					<span>${new Date(data.Time).toLocaleTimeString(navigator.language, { hour: 'numeric' })}</span>
+					<img src="https://openweathermap.org/img/wn/${data.Icon}@2x.png" alt=""/>
+					<span>${Math.round(data.Temperature.Temp)}&deg;F</span>
+				</td>`;
+		}
+
+		function buildDaily(data) {
+			return `<tr>
+					<td>${new Date(data.Time).toLocaleDateString(navigator.language, { weekday: 'long' })}</td>
+					<td><img src="https://openweathermap.org/img/wn/${data.Icon}@2x.png" alt=""/></td>
+					<td>${Math.round(data.Temperature.Max)}&deg;F</td>
+					<td>${Math.round(data.Temperature.Min)}&deg;F</td>
+				</tr>`;
+		}
+	</script>
+
+
+
+</body></html>
